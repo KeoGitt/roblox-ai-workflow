@@ -1,48 +1,47 @@
-# My AI development workflow
+# How I work with AI in Roblox Studio
 
-## From an idea to a Studio build
+I keep the design brief, the implementation, and the test results connected across sessions. A short Obsidian note tells the next agent which decision I made and where to look for evidence.
 
-| Tool | How I use it |
+## A task from start to finish
+
+Here’s how I’d turn the dropped-loot problem in [DeadZone](deadzone.md) into a task for an agent.
+
+1. **Write the acceptance check in Obsidian.** Start on clear ground, take 15 materials out of storage without moving, and measure whether any overlap. Include a check that the campfire still accepts wood.
+2. **Choose the right place.** Check the [coordination note](../examples/vault/ai-coordination.md) and match the Studio session to the survival map. One agent owns edits to a place through the end of its playtest.
+3. **Trace the behavior.** Through Roblox Studio’s Model Context Protocol (MCP) server, search for where items return to the world. Read the relevant lines and check which interactions share that behavior.
+4. **Test the change.** Run the storage test and a separate direct-drop test. Check crafting and campfire interactions, then inspect the console. Keep a list of conditions that still need testing.
+5. **Record the result.** Update the [handoff](../examples/vault/playtest-handoff.md) with measurements, open questions, and draft status. I decide when to publish and confirm the release in version history.
+
+I use **VS Code and the terminal** to review local Markdown, utilities, and diffs. For Merge an Animal, the game scripts and instances live in Studio. The local workspace holds supporting tools such as the animal art generator and pacing simulator.
+
+[Roblox Studio MCP guide](https://create.roblox.com/docs/studio/mcp) · [MCP in VS Code](https://code.visualstudio.com/docs/agent-customization/mcp-servers)
+
+## Choosing models and coordinating work
+
+I work with Claude, Gemini, and Codex. I give each assistant a player goal, a bounded task, and a way to check the result. In Merge an Animal, Claude Code imports the shared project rules from `AGENTS.md`. In DeadZone, Claude and Codex use the same place ownership table. That lets one agent review reference material while another runs a playtest.
+
+For model selection, I match the reasoning budget to the decision. A focused UI fix starts with the affected control and one visual check. A bug that crosses combat, camera control, and tutorial state warrants a deeper trace and several ways through the encounter.
+
+| Model options I consider | Task I’d use to evaluate them |
 | --- | --- |
-| **Obsidian** | Each game has a `Start Here` note that points to the current status, handoff, bugs, and relevant system notes. I link directly to the section that can answer the next question. A system note ties the intended behavior to a test a player can perform. |
-| **VS Code and terminal** | I inspect and edit local Markdown, agent instructions, and supporting utilities. The local workspace gives me a place to review changes and run commands alongside Studio. |
-| **Roblox Studio and MCP** | The MCP connection lets an agent inspect the selected Studio place, search scripts, read relevant ranges, and collect playtest evidence. For Merge an Animal, scripts and game instances live in Studio. Local files support the workflow and art pipeline. |
-| **Claude, Gemini, and Codex** | I use multiple model families under the same task brief and acceptance criteria. Claude is recorded in the DeadZone release handoffs. Claude Code reuses the Merge project instructions through `CLAUDE.md`, and Codex has its own working defaults and project task guidance. |
+| Claude Opus 5.6 and Sonnet 5.6 | Compare a cross-system debugging task with a narrow implementation task. Check which paths each model tests and how much follow-up it needs. |
+| Gemini 4 Carbon and Neon | Give each the same visual reference and Studio capture. Check whether it spots the layout issue and proposes a test that would catch it again. |
 
-See [Roblox Studio MCP](https://create.roblox.com/docs/studio/mcp) and [MCP servers in VS Code](https://code.visualstudio.com/docs/agent-customization/mcp-servers).
+These are examples from the December 2026 model catalogs. My project notes identify the assistant on major changes, but they don’t consistently record the exact model version.
 
-1. **Define the change.** State the player-facing outcome and the smallest test that would prove it works.
-2. **Route the work.** Open the relevant note, check which agent owns the place, and identify the right Studio session before touching anything.
-3. **Inspect and edit.** Search for the affected behavior, read the smallest useful range, then expand to adjacent callers when the change crosses a system boundary.
-4. **Verify in context.** Run the affected entry point, inspect the console, and add a device or multiplayer check when the result depends on it.
-5. **Record and release.** Update the handoff with the result, remaining checks, and draft status. Publishing is a separate decision that I authorize explicitly.
+[Anthropic model guide](https://platform.claude.com/docs/en/about-claude/models/choosing-a-model) · [Google AI Studio model catalog](https://aistudio.google.com/docs/models)
 
-DeadZone’s coordination note gives each place one AI writer at a time. Agents claim their scope before changes, avoid interfering with each other’s playtests, and re-read shared notes before updating them. That makes it practical to run independent tasks across agents without overwriting work in progress. [See the adapted coordination note](../examples/vault/ai-coordination.md).
+## Managing token use
 
-## How I choose models
+**A measured example from my vault** — The DeadZone handoff contained 61 sections and 74,837 characters. The section covering the pilot encounter and dropped materials took 2,831 characters. Selecting just that section reduced the handoff text by **96.2%** while retaining the test results and open checks.
 
-I use Claude and Gemini alongside Codex and follow the current model catalogs. I use the task’s complexity to set the reasoning budget, with more effort for architecture, cross-system debugging, or ambiguous behavior, and a faster pass for a targeted change or bounded lookup. For visual work, I specify what to inspect in the reference and what I expect to see in Studio.
+I counted characters after normalizing line endings. Token counts and costs depend on the model, the remaining prompt, and cache usage.
 
-| Model catalog | Examples from the current lineup | Where I would evaluate them |
-| --- | --- | --- |
-| Claude | Opus 5.6 and Sonnet 5.6 | Opus for long-running coding and cross-system work. Sonnet for scoped implementation and review. |
-| Gemini | Gemini 4 Carbon and Gemini 4 Neon | Carbon for deeper reasoning across code and visual references. Neon for faster iteration on a scoped task. |
-
-These model names describe the provider lineups at the time of review. The project handoffs record the assistant where known. When recording a model comparison, the useful details are the exact model, the task, the effort setting, and the evidence that passed.
-
-Sources for current model availability and positioning are the [Claude model selection guide](https://platform.claude.com/docs/en/about-claude/models/choosing-a-model) and [Google AI Studio model catalog](https://aistudio.google.com/docs/models).
-
-## How I control token usage
-
-| Practice | What it changes |
+| Where context grows | How I limit it |
 | --- | --- |
-| **Search before reading** | Use a known entry point for simple tasks. For Studio code, use `script_grep` before `script_read` and open only the relevant lines. Search long build prompts, changelogs, and handoffs by topic. |
-| **Keep instructions stable** | Keep reusable instructions and prompt prefixes stable so provider-native caching can reuse them where supported. Keep dated status and decisions in project notes. The Merge project’s Claude instructions import the shared `AGENTS.md` so both clients can use the same rules. |
-| **Compress shell and tool output** | Prefix supported shell commands with RTK. Use local Headroom compression for larger tool output and coding context. Open the original when exact text matters for an edit or a verification step. |
-| **Budget the reasoning** | Use lower effort for a known change, medium effort for ordinary implementation, and higher effort for complex debugging or architecture. Keep any delegated lookup bounded and reuse the verified result. |
-| **Keep validation focused** | Combine related checks into one playtest where practical. Use a screenshot for a visual check and capture video when movement or timing is the behavior under test. |
-| **Save the handoff** | Record the latest state, decision, test evidence, and next action. Resume from that note instead of loading a full chat transcript. |
+| Long scripts and notes | Search first. In Studio I use `script_grep` to locate a symbol, then `script_read` for the relevant lines. I expand the search when another system shares the behavior. |
+| Repeated instructions | Keep reusable instructions and prompt prefixes stable for caching. Put changing dates, decisions, and progress in the handoff. |
+| Terminal and tool output | Use RTK for supported shell commands and local Headroom compression for larger results. Retrieve the original for exact edits and verification. |
+| Playtests and screenshots | Group related checks into one run when possible. Use a screenshot for layout and video for motion or timing. |
 
-I describe these as workflow controls because their savings depend on the task and the client. A useful measurement would compare the same task and validation outcome with and without each control, including input, cached input, output, and retries.
-
-Tools: [RTK](https://github.com/rtk-ai/rtk) and [Headroom](https://github.com/headroomlabs-ai/headroom).
+[RTK](https://github.com/rtk-ai/rtk) · [Headroom](https://github.com/headroomlabs-ai/headroom) · [Back to the portfolio](../README.md)
