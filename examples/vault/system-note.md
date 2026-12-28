@@ -1,15 +1,18 @@
-# System note template
+# System note · Dropped materials
 
-Adapted from the DeadZone `Systems` template.
+Adapted from my DeadZone system template. I fill in the player goal and playtest first, then use the other fields to narrow the agent’s search.
 
-| Field | What goes in the note |
+| Field | Example entry |
 | --- | --- |
-| Player goal | Why a player uses the system. |
-| Trigger and requirements | What starts the interaction and the state it needs. |
-| Behavior | The order of events and what completes or resets the interaction. |
-| Feedback | What the player sees or hears. |
-| Implementation pointer | The Studio objects or scripts an agent should inspect first. |
-| Related notes | The design reference, open bug, or previous decision relevant to the change. |
-| Playtest | Starting state → player action → expected result. |
+| Player goal | Pick out one piece of wood or metal from a pile of supplies. |
+| Trigger | Drop an item or take several pieces out of storage while standing still. |
+| Behavior | Each piece settles on nearby free ground. |
+| Feedback | The player can see the pieces separately and select the one they want. |
+| Where to look | Start with how carried items return to the ground. Check which other interactions use the same placement behavior. |
+| Related checks | Confirm that metal still goes into the crafting bench and wood still goes into the campfire. |
 
-For dropped materials, the test reads: stand in a clear area → unstow a batch without moving → confirm each piece is visible and existing material interactions still work. [See the playtest handoff](playtest-handoff.md).
+## Playtest
+
+Start on clear ground with 15 pieces in storage. Take them all out without moving. Measure overlaps, then repeat with direct drops. Record the two results separately in the [handoff](playtest-handoff.md).
+
+[Next · AI coordination](ai-coordination.md) · [Back to the vault examples](README.md)

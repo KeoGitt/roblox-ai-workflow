@@ -1,15 +1,31 @@
-# Playtest handoff
+# Playtest handoff · Stud Grove
 
-Adapted from the DeadZone handoff for the opening encounter and dropped-material changes.
+*Adapted from the DeadZone release notes.*
 
-| Field | Entry |
+**Release status** — Published to the survival map and confirmed in Roblox version history.
+
+## Opening encounter
+
+The player fights the pilot before the camp tutorial begins. I checked the sequence on desktop and in a simulated landscape phone view.
+
+- Defeated the pilot with the starter bat and let the encounter time out in a separate run.
+- Died and respawned during combat. Tried skipping the intro and the tutorial separately.
+- Reviewed the camera transition frame by frame. The view returned to gameplay without a jump.
+
+## Dropped materials
+
+| Action | Result |
 | --- | --- |
-| Scope | Survival map opening encounter and material placement. |
-| Desired behavior | The pilot encounter finishes before the tutorial begins. Materials dropped in one spot spread out enough for the player to distinguish them. |
-| Encounter checks | Win with the starter melee item, wait out the encounter, die and respawn, skip the intro, skip the tutorial, and check the camera transition and simulated landscape phone view. |
-| Material checks | Drop 15 items in one spot, then run a separate stationary test unstowing 15 items. Verify existing crafting and campfire interactions still work. |
-| Result | The documented placement tests measured zero overlaps. The playtests showed no new console messages. |
-| Open checks | Multiplayer, controller, physical-phone and portrait tests, live-server testing, and placement on steep or crowded ground. |
-| Release record | Survival map release confirmed in Roblox version history. |
+| Drop 15 pieces at one location | Zero overlaps measured |
+| Take 15 pieces out of storage while standing still | Zero overlaps measured |
+| Feed metal to the crafting bench and wood to the campfire | Both interactions worked |
 
-[Back to the DeadZone case study](../../docs/deadzone.md)
+The Studio console showed no new messages during these checks.
+
+## Checks to carry forward
+
+- Repeat the encounter with multiple players and on a live server.
+- Check the controls with a gamepad and on a physical phone. Include portrait orientation.
+- Repeat the material tests on steep and crowded terrain.
+
+[Back to the vault examples](README.md) · [DeadZone case study](../../docs/deadzone.md)
