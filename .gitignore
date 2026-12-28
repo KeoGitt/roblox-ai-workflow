@@ -1,0 +1,17 @@
+# Track only reviewed public material.
+/*
+!/.gitignore
+!/README.md
+!/docs/
+/docs/*
+!/docs/workflow.md
+!/docs/deadzone.md
+!/docs/merge-an-animal.md
+!/examples/
+/examples/*
+!/examples/vault/
+/examples/vault/*
+!/examples/vault/README.md
+!/examples/vault/system-note.md
+!/examples/vault/ai-coordination.md
+!/examples/vault/playtest-handoff.md
