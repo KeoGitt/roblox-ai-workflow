@@ -1,6 +1,6 @@
 # System note · Dropped materials
 
-Adapted from my DeadZone system template. I fill in the player goal and playtest first, then use the other fields to narrow the agent’s search.
+A **system note** describes one game feature. I start with the player’s goal and a way to test it, then add enough detail for an AI assistant to find the relevant part of the game. This example comes from DeadZone.
 
 | Field | Example entry |
 | --- | --- |
@@ -13,6 +13,6 @@ Adapted from my DeadZone system template. I fill in the player goal and playtest
 
 ## Playtest
 
-Start on clear ground with 15 pieces in storage. Take them all out without moving. Measure overlaps, then repeat with direct drops. Record the two results separately in the [handoff](playtest-handoff.md).
+Start on clear ground with 15 pieces in storage. Take them all out without moving. Measure overlaps, then repeat with direct drops. Record the two results separately in the [handoff for the next session](playtest-handoff.md).
 
 [Next · AI coordination](ai-coordination.md) · [Back to the vault examples](README.md)
