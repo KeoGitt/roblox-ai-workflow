@@ -1,33 +1,34 @@
 # Building Roblox games with AI
 
-I use Claude, Gemini, and Codex to build two Roblox games. My part starts with a design decision and a way to test it. When a player drops a pile of loot, can they pick out each piece? When a feature speeds up a game, which players benefit most?
+Imagine emptying a bag of wood in a survival game and seeing what looks like a single piece. In my game, DeadZone, supplies could land on top of each other. How would I know if an AI’s fix worked?
 
-For me, **vibe coding** starts with questions like these. I describe the experience, give an agent the relevant project notes and tools, then use playtests and simulations to decide what to keep.
+I dropped 15 pieces in one place. In a separate test, I took 15 pieces out of storage without moving. **Both tests measured zero overlaps.** I also checked that players could still put wood in a campfire and metal in a crafting bench.
 
-## Two decisions from my games
+That’s how I approach **vibe coding**. I describe what a player should be able to do in everyday language, work with AI to change the game, and decide whether the result holds up when I play it.
 
-### [DeadZone · Making dropped loot usable](docs/deadzone.md)
+## How the tools fit together
 
-In this survival game, materials could land on top of each other. I tested two ways of placing 15 items in one spot. **Both tests measured zero overlaps.** I also checked that players could still feed wood to the campfire and metal to the crafting bench. The change shipped in the survival map.
+| Tool | What it is | How I use it |
+| --- | --- | --- |
+| **Obsidian** | A note-taking app. A *vault* is a folder of notes I can link together. | I link a design decision to its test results so I can pick up the work in a new AI session. |
+| **Claude, Gemini, and Codex** | AI assistants I use for development. An *agent* is an assistant that can use tools to carry out a task. | I give the agent a goal, the relevant notes, and a test that could reveal a mistake. |
+| **Visual Studio Code (VS Code)** | An editor for code and text files. | I review changes to my notes and the tools I use to generate art and simulate players. |
+| **Model Context Protocol (MCP)** | A standard way for an AI assistant to use tools in another application. | It lets a connected agent inspect the open game, edit scripts, and run tests in Roblox Studio. |
+| **Roblox Studio** | The app for building and playing Roblox games during development. | I check what players see, try unusual actions, and review errors before deciding what to publish. |
 
-### [Merge an Animal · Balancing ten worlds](docs/merge-an-animal.md)
+## Two games, two kinds of evidence
 
-Auto Merge sped up progression across worlds. After tuning, a simulated player spending an hour a day reached the final world around **day 22–23**, close to the original day 23–24. A more relaxed profile still reached it nine days earlier than before. A further slowdown would have pushed the first profile past my target.
+### [DeadZone · Testing what a player can do](docs/deadzone.md)
 
-## From Obsidian to a playable build
+The supplies fix shipped in DeadZone. I also redesigned the opening so players could focus on a fight before the tutorial began. Testing meant trying to break that sequence by skipping ahead, dying, or ignoring the enemy.
 
-```mermaid
-flowchart TD
-    A["Obsidian · player goal and test"] --> B["AI agent · scoped task"]
-    B <-->|Local files and tools| C["VS Code and terminal"]
-    B <-->|Studio MCP| D["Roblox Studio · edit and playtest"]
-    D --> E["Review results and decide what ships"]
-    E -->|Record results and open checks| A
-```
+### [Merge an Animal · Testing weeks of progress](docs/merge-an-animal.md)
 
-I use the **Model Context Protocol (MCP)** to connect an agent to Roblox Studio. Obsidian gives the next session a record of what changed, what passed, and what still needs testing. I keep game source and the full vault private.
+I used computer-controlled players to estimate how long it would take to unlock the last of ten worlds. After I adjusted prices, a simulated player spending 30 minutes a day reached it on **day 35 instead of day 44**. The one-hour-a-day player stayed close to the original pace. These were simulations of an unpublished build.
 
-- [How I choose models, coordinate agents, and manage token use](docs/workflow.md)
-- [Three adapted Obsidian notes for planning, coordination, and playtesting](examples/vault/README.md)
+## Explore the workflow
 
-*Project snapshot · December 2026. DeadZone had published releases. Merge an Animal was an unpublished Studio build.*
+- [Follow one AI task from the first instruction to the release decision](docs/workflow.md)
+- [Browse three sample Obsidian notes](examples/vault/README.md)
+
+*December 2026 project snapshot. I’ve shared selected notes and test results here. The game source and full vault are private.*
