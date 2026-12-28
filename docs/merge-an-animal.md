@@ -4,9 +4,9 @@ In this pixel-art Roblox game, players combine animals, unlock worlds, and resta
 
 ## When automation changes the pace
 
-I expanded Auto Merge to work across every world. That made the later worlds arrive sooner. I wanted to bring the pace back toward the original target for a typical player while keeping the feature useful for people who play shorter sessions.
+**Auto Merge** combines matching animals for the player. I expanded it to work across every world at once. That made the later worlds arrive sooner. I wanted to bring the pace back toward the original target for a typical player while keeping the feature useful for people who play shorter sessions.
 
-I ran simulated players against the game’s server logic. For each profile, I compared the day it reached **Toy Box**, the final world, across three versions of the economy.
+I compared two player profiles with different habits and let a program make their moves. The game’s own rules determined what they earned and when they could unlock **Toy Box**, the final world. I kept each profile’s habits the same across three versions of the game.
 
 | Simulated player | Original pace | Auto Merge across worlds | After tuning |
 | --- | ---: | ---: | ---: |
@@ -21,10 +21,10 @@ These are simulation results. The next check is to compare them with world-unloc
 
 ## Reviewing art without replaying the game
 
-My local tools generate animation frames and pack the artwork for Studio. I can preview one animal’s walk, landing, or trick, then use Studio’s developer controls to jump straight to the world-unlock sequence. That makes it practical to review a late-game animation without spending weeks reaching it.
+I use tools on my computer to draw each frame of an animal’s animation and package the images for Roblox Studio, the game editor. I can preview one animal’s walk, landing, or trick, then use Studio’s developer controls to jump straight to the world-unlock sequence. That makes it practical to review a late-game animation without spending weeks reaching it.
 
-I used the same project notes to track the tutorial, offline earnings, cosmetics, daily quests, farm visits, gifts, and weekend trips. The vault also links the pacing report to the analytics plan so each projection has a follow-up check.
+I used the same project notes to track the tutorial, offline earnings, cosmetics, daily quests, farm visits, gifts, and weekend trips. In Obsidian, my note-taking app, I linked the simulation report to a plan for measuring how long real players take to reach each world.
 
-**December 2026 build status** — The core loop and save persistence worked in Studio. The build was unpublished. Live saving, live leaderboards, and a physical-phone playtest were still open.
+**December 2026 status** — Players could merge animals, unlock worlds, and return to a saved farm in Studio. The game was still unpublished. I still needed to test saving and leaderboards on live servers and play on a physical phone.
 
 [See the AI workflow](workflow.md) · [Back to the portfolio](../README.md)
